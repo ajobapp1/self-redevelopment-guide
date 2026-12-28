@@ -1,0 +1,807 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Self-Redevelopment Guide | English • मराठी • हिंदी</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    body { font-family: 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #1e293b; background-color: #f8fafc; margin: 0; padding: 20px; line-height: 1.6; }
+    .page-container { max-width: 820px; margin: 0 auto; background-color: #ffffff; padding: 28px 40px 36px; border-radius: 6px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06); }
+    input.lang-radio { display: none; }
+    .lang-bar { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid #e2e8f0; }
+    .lang-bar label { padding: 6px 16px; border: 1px solid #cbd5e1; background-color: #f8fafc; color: #334155; border-radius: 20px; font-size: 14px; font-weight: 600; cursor: pointer; }
+    #tab-en:checked ~ .lang-bar label[for="tab-en"],
+    #tab-mr:checked ~ .lang-bar label[for="tab-mr"],
+    #tab-hi:checked ~ .lang-bar label[for="tab-hi"] { background-color: #0f172a; color: #ffffff; border-color: #0f172a; }
+    .lang-section { display: none; }
+    #tab-en:checked ~ #sec-en,
+    #tab-mr:checked ~ #sec-mr,
+    #tab-hi:checked ~ #sec-hi { display: block; }
+    .badge { display: inline-block; font-size: 12.5px; font-weight: 700; padding: 4px 10px; border-radius: 4px; margin-bottom: 10px; }
+    h1 { font-size: 25px; color: #0f172a; margin: 0 0 16px 0; padding-bottom: 14px; }
+    h2 { font-size: 18px; margin: 28px 0 14px 0; }
+    .table-wrapper { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 14.5px; border: 1px solid #cbd5e1; }
+    th, td { padding: 12px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid #cbd5e1; border-right: 1px solid #cbd5e1; }
+    th { background-color: #f1f5f9; color: #0f172a; font-weight: 700; }
+    td:first-child { font-weight: 700; width: 22%; }
+    td:nth-child(2), td:nth-child(3) { width: 39%; }
+    .checklist { list-style: none; padding: 0; margin: 0; }
+    .checklist li { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 14px; font-size: 15px; }
+    .checklist input[type="checkbox"] { margin-top: 5px; width: 16px; height: 16px; cursor: pointer; flex-shrink: 0; }
+    .takeaway-box { padding: 14px 18px; margin-top: 26px; font-size: 14.5px; border-radius: 0 4px 4px 0; }
+    .theme-en .badge { background: #dbeafe; color: #1d4ed8; }
+    .theme-en h1 { border-bottom: 2px solid #1d4ed8; }
+    .theme-en h2, .theme-en .takeaway-box strong { color: #1e3a8a; }
+    .theme-en th:nth-child(2), .theme-en td:nth-child(2), .theme-en .takeaway-box { background: #eff6ff; }
+    .theme-en .takeaway-box { border-left: 4px solid #1d4ed8; }
+    .theme-en input[type="checkbox"] { accent-color: #1d4ed8; }
+    .theme-mr .badge { background: #dcfce7; color: #15803d; }
+    .theme-mr h1 { border-bottom: 2px solid #15803d; }
+    .theme-mr h2, .theme-mr .takeaway-box strong { color: #166534; }
+    .theme-mr th:nth-child(2), .theme-mr td:nth-child(2), .theme-mr .takeaway-box { background: #f0fdf4; }
+    .theme-mr .takeaway-box { border-left: 4px solid #15803d; }
+    .theme-mr input[type="checkbox"] { accent-color: #15803d; }
+    .theme-hi .badge { background: #ffedd5; color: #c2410c; }
+    .theme-hi h1 { border-bottom: 2px solid #ea580c; }
+    .theme-hi h2, .theme-hi .takeaway-box strong { color: #9a3412; }
+    .theme-hi th:nth-child(2), .theme-hi td:nth-child(2), .theme-hi .takeaway-box { background: #fff7ed; }
+    .theme-hi .takeaway-box { border-left: 4px solid #ea580c; }
+    .theme-hi input[type="checkbox"] { accent-color: #ea580c; }
+	details.qa-item { border: 1px solid #cbd5e1; border-left: 4px solid #64748b; border-radius: 6px; margin-bottom: 10px; padding: 12px 16px; background: #ffffff; }
+.theme-en details.qa-item { border-left-color: #1d4ed8; }
+.theme-mr details.qa-item { border-left-color: #15803d; }
+.theme-hi details.qa-item { border-left-color: #ea580c; }
+details.qa-item summary { font-weight: 700; cursor: pointer; color: #0f172a; font-size: 15px; }
+details.qa-item p { margin: 10px 0 0 0; color: #334155; font-size: 14.5px; }
+details.qa-item ul { margin: 8px 0 0 0; padding-left: 20px; color: #334155; font-size: 14.5px; }
+details.qa-item li { margin-bottom: 5px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; }
+@media (max-width: 650px) { .grid-2 { grid-template-columns: 1fr; } }
+.card-success { background: #f0fdf4; border-left: 4px solid #16a34a; border-radius: 0 6px 6px 0; padding: 12px 14px; font-size: 14px; }
+.card-success strong.card-title { display: block; color: #15803d; margin-bottom: 4px; font-size: 14.5px; }
+.card-blunder { background: #fef2f2; border-left: 4px solid #dc2626; border-radius: 0 6px 6px 0; padding: 12px 14px; font-size: 14px; }
+.card-blunder strong.card-title { display: block; color: #b91c1c; margin-bottom: 4px; font-size: 14.5px; }
+.stack-card { margin-bottom: 10px; }
+.card-blue { background: #eff6ff; border-left: 4px solid #2563eb; border-radius: 0 6px 6px 0; padding: 12px 14px; font-size: 14px; margin-bottom: 10px; }
+.card-blue strong.card-title { display: block; color: #1d4ed8; margin-bottom: 4px; font-size: 14.5px; }
+.sub-heading-green { color: #15803d; font-size: 16px; margin: 20px 0 10px 0; font-weight: 700; }
+.sub-heading-red { color: #b91c1c; font-size: 16px; margin: 20px 0 10px 0; font-weight: 700; }
+.sub-heading-blue { color: #1d4ed8; font-size: 16px; margin: 20px 0 10px 0; font-weight: 700; }
+
+.lang-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.header-meta {
+  text-align: left;
+}
+
+/* Hide all 3 header versions by default, then show the active tab's header */
+.meta-lang {
+  display: none;
+}
+
+#tab-en:checked ~ .lang-bar .meta-en,
+#tab-mr:checked ~ .lang-bar .meta-mr,
+#tab-hi:checked ~ .lang-bar .meta-hi {
+  display: block;
+}
+
+.society-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.author-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.85rem;
+  color: #475569;
+  margin-top: 4px;
+}
+
+.lang-pills {
+  display: flex;
+  gap: 8px;
+}
+
+.wa-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  border-radius: 50%;
+  transition: transform 0.2s;
+}
+
+.wa-icon-btn:hover {
+  transform: scale(1.08);
+}
+
+
+.wa-share-btn:hover {
+  background-color: #1ebe5d;
+}
+
+
+  </style>
+</head>
+<body>
+  <div class="page-container">
+    <input type="radio" name="lang" id="tab-en" class="lang-radio" checked>
+    <input type="radio" name="lang" id="tab-mr" class="lang-radio">
+    <input type="radio" name="lang" id="tab-hi" class="lang-radio">
+<div class="lang-bar">
+  <!-- Left side: Auto-switching Society Name, Your Name & WhatsApp Button -->
+  <div class="header-meta">
+    <!-- English Header -->
+    <div class="meta-lang meta-en">
+      <div class="society-title">Your Society Name Co-op. Housing Society Ltd.</div>
+      <div class="author-row">
+        <span>Prepared by: <strong>Your Name</strong></span>
+  <a href="https://wa.me" target="_blank" rel="noopener" title="Share on WhatsApp" class="wa-icon-btn">
+    <svg xmlns="http://w3.org" viewBox="0 0 48 48" width="28" height="28" aria-hidden="true">
+      <circle cx="24" cy="24" r="24" fill="#25D366"/>
+      <path fill="#FFFFFF" d="M35.2 12.8C32.2 9.8 28.2 8.2 24 8.2c-8.7 0-15.8 7.1-15.8 15.8 0 2.8.7 5.5 2.1 7.9L8 40l8.3-2.2c2.3 1.3 4.9 1.9 7.7 1.9 8.7 0 15.8-7.1 15.8-15.8 0-4.2-1.6-8.2-4.6-11.1zM24 37c-2.4 0-4.7-.6-6.7-1.8l-.5-.3-4.9 1.3 1.3-4.8-.3-.5c-1.3-2.1-2-4.5-2-7 0-7.2 5.9-13.1 13.1-13.1 3.5 0 6.8 1.4 9.3 3.8 2.5 2.5 3.8 5.8 3.8 9.3 0 7.2-5.9 13.1-13.1 13.1zm7.2-9.8c-.4-.2-2.3-1.1-2.7-1.3-.4-.1-.6-.2-.9.2-.3.4-1 1.3-1.2 1.5-.2.2-.4.3-.8.1-.4-.2-1.7-.6-3.2-2-1.2-1.1-2-2.4-2.2-2.8-.2-.4 0-.6.2-.8.2-.2.4-.4.6-.7.2-.2.3-.4.4-.7.1-.2.1-.5 0-.7-.1-.2-.9-2.1-1.2-2.9-.3-.8-.6-.7-.9-.7h-.7c-.3 0-.7.1-1 .5-.4.4-1.4 1.3-1.4 3.3s1.4 3.8 1.6 4.1c.2.2 2.8 4.2 6.7 5.9.9.4 1.7.6 2.2.8.9.3 1.8.3 2.5.2.8-.1 2.3-.9 2.6-1.8.3-.9.3-1.7.2-1.8-.1-.2-.4-.3-.8-.5z"/>
+    </svg>
+  </a>
+</div>
+    </div>
+
+    <!-- Marathi Header -->
+    <div class="meta-lang meta-mr">
+      <div class="society-title">आपल्या सोसायटीचे नाव को-ऑप. हौसिंग सोसायटी लि.</div>
+      <div class="author-row">
+        <span>संकलन: <strong>तुमचे नाव</strong></span>
+        <a href="https://wa.me" target="_blank" rel="noopener" title="व्हॉट्सॲपवर शेअर करा" class="wa-icon-btn">
+    <svg xmlns="http://w3.org" viewBox="0 0 48 48" width="28" height="28" aria-hidden="true">
+      <circle cx="24" cy="24" r="24" fill="#25D366"/>
+      <path fill="#FFFFFF" d="M35.2 12.8C32.2 9.8 28.2 8.2 24 8.2c-8.7 0-15.8 7.1-15.8 15.8 0 2.8.7 5.5 2.1 7.9L8 40l8.3-2.2c2.3 1.3 4.9 1.9 7.7 1.9 8.7 0 15.8-7.1 15.8-15.8 0-4.2-1.6-8.2-4.6-11.1zM24 37c-2.4 0-4.7-.6-6.7-1.8l-.5-.3-4.9 1.3 1.3-4.8-.3-.5c-1.3-2.1-2-4.5-2-7 0-7.2 5.9-13.1 13.1-13.1 3.5 0 6.8 1.4 9.3 3.8 2.5 2.5 3.8 5.8 3.8 9.3 0 7.2-5.9 13.1-13.1 13.1zm7.2-9.8c-.4-.2-2.3-1.1-2.7-1.3-.4-.1-.6-.2-.9.2-.3.4-1 1.3-1.2 1.5-.2.2-.4.3-.8.1-.4-.2-1.7-.6-3.2-2-1.2-1.1-2-2.4-2.2-2.8-.2-.4 0-.6.2-.8.2-.2.4-.4.6-.7.2-.2.3-.4.4-.7.1-.2.1-.5 0-.7-.1-.2-.9-2.1-1.2-2.9-.3-.8-.6-.7-.9-.7h-.7c-.3 0-.7.1-1 .5-.4.4-1.4 1.3-1.4 3.3s1.4 3.8 1.6 4.1c.2.2 2.8 4.2 6.7 5.9.9.4 1.7.6 2.2.8.9.3 1.8.3 2.5.2.8-.1 2.3-.9 2.6-1.8.3-.9.3-1.7.2-1.8-.1-.2-.4-.3-.8-.5z"/>
+    </svg>
+  </a>
+</div>
+    </div>
+
+    <!-- Hindi Header -->
+    <div class="meta-lang meta-hi">
+      <div class="society-title">आपकी सोसायटी का नाम को-ऑप. हाउसिंग सोसायटी लि.</div>
+      <div class="author-row">
+        <span>प्रस्तुतकर्ता: <strong>आपका नाम</strong></span>
+  <a href="https://wa.me" target="_blank" rel="noopener" title="व्हाट्सएप पर शेयर करें" class="wa-icon-btn">
+    <svg xmlns="http://w3.org" viewBox="0 0 48 48" width="28" height="28" aria-hidden="true">
+      <circle cx="24" cy="24" r="24" fill="#25D366"/>
+      <path fill="#FFFFFF" d="M35.2 12.8C32.2 9.8 28.2 8.2 24 8.2c-8.7 0-15.8 7.1-15.8 15.8 0 2.8.7 5.5 2.1 7.9L8 40l8.3-2.2c2.3 1.3 4.9 1.9 7.7 1.9 8.7 0 15.8-7.1 15.8-15.8 0-4.2-1.6-8.2-4.6-11.1zM24 37c-2.4 0-4.7-.6-6.7-1.8l-.5-.3-4.9 1.3 1.3-4.8-.3-.5c-1.3-2.1-2-4.5-2-7 0-7.2 5.9-13.1 13.1-13.1 3.5 0 6.8 1.4 9.3 3.8 2.5 2.5 3.8 5.8 3.8 9.3 0 7.2-5.9 13.1-13.1 13.1zm7.2-9.8c-.4-.2-2.3-1.1-2.7-1.3-.4-.1-.6-.2-.9.2-.3.4-1 1.3-1.2 1.5-.2.2-.4.3-.8.1-.4-.2-1.7-.6-3.2-2-1.2-1.1-2-2.4-2.2-2.8-.2-.4 0-.6.2-.8.2-.2.4-.4.6-.7.2-.2.3-.4.4-.7.1-.2.1-.5 0-.7-.1-.2-.9-2.1-1.2-2.9-.3-.8-.6-.7-.9-.7h-.7c-.3 0-.7.1-1 .5-.4.4-1.4 1.3-1.4 3.3s1.4 3.8 1.6 4.1c.2.2 2.8 4.2 6.7 5.9.9.4 1.7.6 2.2.8.9.3 1.8.3 2.5.2.8-.1 2.3-.9 2.6-1.8.3-.9.3-1.7.2-1.8-.1-.2-.4-.3-.8-.5z"/>
+    </svg>
+  </a>
+</div>
+    </div>
+  </div>
+
+  <!-- Right side: Existing Language Switcher Pills -->
+  <div class="lang-pills">
+    <label for="tab-en">English</label>
+    <label for="tab-mr">मराठी</label>
+    <label for="tab-hi">हिंदी</label>
+  </div>
+</div>
+
+    <div id="sec-en" class="lang-section theme-en">
+
+  <!-- NEW HANDOUT AT THE TOP -->
+  <div class="badge">ENGLISH &bull; MEMBER HANDOUT &bull; PAGE 1 OF 4</div>
+  <h1>Why Self-Redevelopment vs. Private Builders</h1>
+  <p><em>Track Record Across Maharashtra, Institutional Safeguards &amp; Case Studies</em></p>
+
+  <h2>1. Look at the Track Record Across Maharashtra</h2>
+  <p>Across Mumbai, Pune, and the rest of Maharashtra, thousands of builder-led redevelopment projects are currently stuck&mdash;with over <strong>6,000 redevelopment disputes</strong> pending in the Bombay High Court alone and thousands of projects flagged as lapsed or suspended by MahaRERA.</p>
+
+  <p><strong>Why do builder projects stall so often?</strong></p>
+  <ul>
+    <li><strong>Diversion of funds:</strong> A builder uses money raised from our plot to buy land or rescue another project elsewhere. When that other project fails, our building stops.</li>
+    <li><strong>Loss of control:</strong> Once we sign a Development Agreement and Power of Attorney, the builder controls our land rights. If they stop paying rent or stop work, we spend years and crores in court just to terminate their contract.</li>
+    <li><strong>One-sided risk:</strong> If the market slows down, the builder protects their profit margin first&mdash;and our rehab building is the first thing they pause.</li>
+  </ul>
+
+  <h2>2. Why Self-Redevelopment Protects Us From Getting Trapped</h2>
+  <p>In self-redevelopment, we never surrender our land ownership or development rights to a third party. Instead of trusting a builder&rsquo;s promises, we put institutional safeguards in place:</p>
+
+  <ul>
+    <li><strong>Ring-fenced money:</strong> Every rupee from our bank loan and free-sale flats stays in a dedicated project escrow account monitored by our bank and our Project Management Consultant (PMC). Not a single rupee can be diverted to another site.</li>
+    <li><strong>We can replace a slow contractor:</strong> If a contractor misses deadlines, we don&rsquo;t need a 5-year High Court battle to remove them&mdash;our PMC simply terminates the contractor&rsquo;s work order and appoints another, because we own the project.</li>
+    <li><strong>Government backing &amp; extra cushion:</strong> Under Maharashtra&rsquo;s self-redevelopment policy, we get <strong>10% extra incentive FSI</strong>, a <strong>4% interest subsidy</strong> from nodal cooperative banks, and <strong>50% off on TDR rates</strong>. That extra margin goes straight into making our project financially cushion-proof and giving us larger homes&mdash;not into a builder&rsquo;s pocket.</li>
+  </ul>
+
+  <div class="card-blue">
+  <strong class="card-title">The Bottom Line:</strong>
+  Handing our land to a builder does not remove risk&mdash;it just hands our fate to someone whose primary goal is their own profit. With self-redevelopment, we keep 100% ownership, 100% transparency, and 100% of the benefit.
+</div>
+
+  <h2>3. What Has Happened When Societies Handed Control to Builders?</h2>
+
+  <ul>
+    <li><strong>95 Redevelopment Projects Halted in Vasai&ndash;Virar (2026):</strong> In 2026, the Vasai&ndash;Virar City Municipal Corporation (VVMC) put 88 to 95 builder-led redevelopment projects on hold and froze Occupancy Certificates (OCs) after irregularities surfaced in how builders obtained and used extra UDCPR FSI between 2020 and 2025. Hundreds of families who trusted builders to handle approvals properly were left stranded waiting for homes and OCs&mdash;requiring special state government intervention just to rescue the homebuyers.</li>
+    <li><strong>Stop-Work Orders on Major Projects in Virar:</strong> Even large, well-known developers in the Virar Global City belt faced Supreme Court status-quo orders and VVMC stop-work notices over missing environmental clearances, freezing construction midway.</li>
+    <li><strong>Thousands Stuck Across Mumbai:</strong> Across Mumbai, thousands of builder-led projects have stalled because developers diverted project funds to other sites or stopped paying transit rent&mdash;leaving members fighting 5-to-10-year battles in RERA and the Bombay High Court just to cancel the builder&rsquo;s agreement.</li>
+  </ul>
+
+<!-- The Lesson -->
+<div class="card-blue">
+  <strong class="card-title">The Lesson:</strong>
+  Giving our plot to a builder does not protect us from delays or regulatory trouble. When a builder cuts corners or runs short of cash, we pay the price, while the builder holds the legal rights to our land.
+</div>
+
+  <hr>
+  
+
+	
+      
+      <h1>Self-Redevelopment vs. Private Builder &amp; Action Checklist</h1>
+      
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>Key Factor</th><th>Self-Redevelopment (Society Control)</th><th>Private Builder Redevelopment</th></tr></thead>
+          <tbody>
+            <tr><td>Extra Carpet Area</td><td><strong>Maximum (35% to 50%+):</strong> Entire FSI &amp; TDR profit stays with members.</td><td><strong>Limited (15% to 25%):</strong> Builder keeps bulk of extra FSI as profit.</td></tr>
+            <tr><td>Corpus Fund &amp; Rent</td><td><strong>Funded from project loan/sales:</strong> Higher corpus &amp; guaranteed rent from escrow.</td><td><strong>Negotiated lumpsum:</strong> High risk of builder stopping rent mid-way.</td></tr>
+            <tr><td>Project Control &amp; Quality</td><td><strong>100% Society Ownership:</strong> Society appoints its own Architect, PMC &amp; Contractor.</td><td><strong>Builder Monopoly:</strong> Builder controls design, material quality &amp; timelines.</td></tr>
+            <tr><td>Delay &amp; Litigation Risk</td><td><strong>Low (2–3 years):</strong> Contractor works on fixed milestones; easily replaceable.</td><td><strong>High (10–19 years in court):</strong> Terminating a builder takes years of litigation.</td></tr>
+            <tr><td>Govt. &amp; Bank Support</td><td><strong>Special Concessions:</strong> Co-op banks (MDCC/PDCC) fund up to 95% of cost + interest subsidy &amp; single-window clearance.</td><td><strong>No special society concessions:</strong> Builder raises high-cost private debt on society land.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h2>2. Step-by-Step Checklist to Start (As per Maharashtra 2026 GR)</h2>
+      <ul class="checklist">
+        
+        <li><input type="checkbox" id="en4"><label for="en4"><strong>Step 1: Appoint Architect &amp; PMC:</strong> Invite at least 3 quotations and appoint a Project Management Consultant (PMC) to prepare the Techno-Economic Feasibility Report (DPR).</label></li>
+        <li><input type="checkbox" id="en5"><label for="en5"><strong>Step 2: Approve DPR &amp; Loan Proposal:</strong> Circulate the Feasibility Report to all members for suggestions, then approve the final area, budget, and bank loan resolution in an SGM (with Registrar's Authorised Officer present).</label></li>
+        <li><input type="checkbox" id="en6"><label for="en6"><strong>Step 3: Tendering &amp; Contractor Selection:</strong> Float public tenders for a civil contractor (minimum 3 bids), select via 51% member approval, and obtain a 20% bank guarantee.</label></li>
+      </ul>
+	  <h2>3. Member Q&amp;A Handout: Self-Redevelopment Facts &amp; Safeguards</h2>
+<details class="qa-item" open>
+  <summary>1. Do members have to pay money out of their own pockets for construction?</summary>
+  <p><strong>No.</strong> Construction costs, civic premiums, consultant fees, and member transit rent are funded through a project loan from a nodal cooperative bank (carrying a <strong>4% state interest subsidy</strong>) and from selling extra free-sale flats generated by our unused FSI and <strong>10% extra incentive FSI</strong>.</p>
+</details>
+<details class="qa-item">
+  <summary>2. What happens to our bank loan if the new flats sell slowly? Will my personal flat be at risk?</summary>
+  <p>The project loan is secured against the <strong>free-sale component and project receivables</strong>, not against individual members' personal savings or existing homes. Under MahaRERA and bank rules, every rupee goes into a ring-fenced <strong>Escrow Account</strong> monitored by the bank and our PMC. Our Feasibility Report stress-tests conservative sale prices upfront so break-even remains safe.</p>
+</details>
+<details class="qa-item">
+  <summary>3. Who pays our monthly rent while the building is under construction, and is it guaranteed?</summary>
+  <p><strong>The society's project budget pays your monthly transit rent.</strong> Unlike a private builder who can stop paying rent when cash runs tight, 24 to 36 months of transit rent and shifting allowances are built directly into the sanctioned project loan from Day 1 and disbursed automatically from the project escrow account.</p>
+</details>
+<details class="qa-item">
+  <summary>4. How long will the entire process take?</summary>
+  <ul>
+    <li><strong>Pre-construction (Feasibility, Title/Conveyance check, Plans &amp; Approvals):</strong> ~6 to 12 months (supported by Maharashtra's single-window clearance framework).</li>
+    <li><strong>Demolition to Occupancy Certificate (OC):</strong> ~24 to 30 months (within the state policy's 3-year completion benchmark).</li>
+    <li><em>Note:</em> Members do <strong>not</strong> vacate the building until all civic approvals, MahaRERA registration, contractor appointment, and bank loan sanctions are 100% in place.</li>
+  </ul>
+</details>
+<details class="qa-item">
+  <summary>5. Our Managing Committee members are not builders. How will they manage construction?</summary>
+  <p><strong>They won't.</strong> The Managing Committee acts strictly as an oversight board on behalf of the General Body. Day-to-day execution is handled by hired professionals:</p>
+  <ul>
+    <li><strong>PMC &amp; Architect:</strong> Design, tenders, contractor supervision, and quality audits.</li>
+    <li><strong>Civil Contractor:</strong> Selected via competitive bidding with strict performance bank guarantees and delay penalties.</li>
+    <li><strong>Legal Counsel &amp; CA:</strong> Clear title/conveyance, MahaRERA compliance, GST, and tax filings.</li>
+  </ul>
+</details>
+<details class="qa-item">
+  <summary>6. How much extra carpet area can we expect?</summary>
+  <p>Because there is no private builder taking a <strong>30% to 40% profit margin</strong>, that surplus stays with the society. Depending on plot size, road width, and FSI/TDR math in our Feasibility Report, members typically receive <strong>30% to 50%+ extra carpet area</strong> (vs. 15–25% from builders), better specifications, and a corpus fund.</p>
+</details>
+<details class="qa-item">
+  <summary>7. What level of member approval is required?</summary>
+  <ul>
+    <li><strong>Redevelopment Resolution:</strong> Under Maharashtra cooperative rules (Section 79A GR), initial resolutions require a <strong>two-thirds quorum</strong> at a Special General Meeting and <strong>51% approval</strong> of members present and voting.</li>
+    <li><strong>Project Loan Sanction:</strong> Because self-redevelopment involves mortgaging the society's development/free-sale rights to a bank, <strong>100% written consent from all society members is mandatory</strong> before any bank will sanction and disburse a self-redevelopment loan.</li>
+  </ul>
+</details>
+<details class="qa-item">
+  <summary>8. Are we committing to the entire project right now?</summary>
+  <p><strong>No.</strong> Today's proposal is only to verify our title readiness and appoint an independent PMC for a <strong>Feasibility Report</strong>. Once exact carpet area, cost, and timeline figures are verified, the General Body will take a separate, fully informed vote.</p>
+</details>
+<h2>4. Real Maharashtra Success Stories &amp; Blunders to Avoid</h2>
+<div class="sub-heading-green">Real Maharashtra Success Stories (What Works)</div>
+<div class="grid-2">
+  <div class="card-success">
+    <strong class="card-title">SUCCESS: Chitra CHS (Chembur, Mumbai)</strong>
+    12-member society turned a 2-storey building into a 19-storey tower (56 flats) with a ₹20 Cr bank loan. Repaid the loan within 6 months of OC; members expanded from 450 to 1,150 sq. ft. plus ~₹32 lakh corpus each. <em>Lesson: High selling rates create massive surplus; in Palghar, lower rates (~₹6,000/sq. ft.) still fund a 100% free rebuild with 20%–25% extra area.</em>
+  </div>
+  <div class="card-success">
+    <strong class="card-title">SUCCESS: Jayakunj CHS (Borivali) &amp; Jin Prem CHS (Charkop)</strong>
+    Completed on time in ~2 years with 100% member consensus. Jayakunj members gained <strong>44% extra carpet area</strong> by hiring an experienced PMC and keeping strict milestone controls on the contractor.
+  </div>
+  <div class="card-success">
+    <strong class="card-title">SUCCESS: Purvarang CHS (Mulund East, Mumbai)</strong>
+    56 families redeveloped into a 23-storey tower (118 flats) without external builders, expanding from 390 sq. ft. to 1,015 sq. ft. 3BHKs using disciplined member unity, transparent tender selection, and phased flat sales.
+  </div>
+  <div class="card-success">
+    <strong class="card-title">SUCCESS: Tilak Safalya CHS (Tilak Nagar)</strong>
+    After an errant builder stalled their project for 8 years, the 24 families fought to the Supreme Court, reclaimed their rights, and launched self-redevelopment—becoming a state training case study.
+  </div>
+</div>
+
+<div class="sub-heading-red">Real Blunders &amp; Pitfalls in Maharashtra (What to Avoid)</div>
+<div class="grid-2">
+  <div class="card-blunder">
+    <strong class="card-title">BLUNDER 1: New Sangeeta CHS (Vidyavihar)</strong>
+    Terminated their old builder and started self-redevelopment without prior MahaRERA permission or 2/3rd buyer consent. MahaRERA declared the society a "co-promoter," fined it <strong>₹15 lakh</strong>, and forced it to finish flats for old buyers. <em>Our safety: We have no prior builder or outside buyers.</em>
+  </div>
+  <div class="card-blunder">
+    <strong class="card-title">BLUNDER 3: Khernagar Nandadeep CHS (Bandra)</strong>
+    Contractual and procedural lapses triggered a jurisdictional battle that escalated to the Bombay High Court, stalling progress for years. <em>Our safety: Follow Section 79A video-recorded SGM rules strictly.</em>
+  </div>
+  <div class="card-blunder">
+    <strong class="card-title">BLUNDER 2: D. N. Nagar Shivneri CHS (Andheri)</strong>
+    Successfully built their building via self-redevelopment (OC in 2024), but spent years in MahaRERA &amp; tribunal battles because third-party buyers from an earlier cancelled builder sued the society.
+  </div>
+  <div class="card-blunder">
+    <strong class="card-title">BLUNDER 4: 3,000+ Societies on Collector/Lease Land</strong>
+    Across Mumbai, Thane, and Pune, societies without clear Conveyance or on Collector lease land got stuck for decades in conversion premiums. <em>Our safety: Our Conveyance Deed is already done!</em>
+  </div>
+</div>
+
+<h2>5. Local Proof &amp; Risk Control: Mumbai &amp; Vasai-Virar Case Studies</h2>
+<div class="sub-heading-blue">A. Local Success &amp; Momentum (Mumbai &amp; Vasai-Virar)</div>
+<div class="card-blue">
+  <strong class="card-title">1. Charkop Jin Prem CHS (Kandivali West, Mumbai) — Completed Benchmark</strong>
+  A 28-member middle-class society redeveloped its 5-storey building into a 14-storey tower <strong>without a builder</strong>, completing construction in just <strong>24 months</strong> with full Occupancy Certificate (OC). Every member upgraded from a <strong>418 sq. ft. 1BHK to a 705 sq. ft. 3BHK</strong> (~69% extra carpet area) with zero stalled payments.
+</div>
+<div class="card-blue">
+  <strong class="card-title">2. Suburban Mumbai Cluster (Charkop, Borivali &amp; Goregaon)</strong>
+  Following Charkop's blueprint, multiple societies—including <strong>Charkop Shalimar CHS, Charkop Kshitij CHS, and Riddhi Siddhi CHS (Goregaon East)</strong>—secured MahaRERA registrations and cooperative bank sanctions to execute self-redevelopment directly under PMC supervision.
+</div>
+<div class="card-blue">
+  <strong class="card-title">3. Vasai-Virar Belt — Lessons from Builder Delays &amp; Local Adoption</strong>
+  In 2026, VVMC halted OCs across ~88–95 builder-led redevelopment projects in Vasai-Virar over FSI approval irregularities, while major Virar schemes faced stop-work notices. In response, local societies in Vasai—such as <strong>Raj Milan Building</strong>—have initiated self-redevelopment to keep approvals clean and protect members.
+</div>
+
+<div class="sub-heading-red">B. Operational Blunders That Can Stall Any Project</div>
+<div class="card-blunder stack-card">
+  <strong class="card-title">Operational Blunder 1: Starting Without Clear Conveyance or Collector/Lease NOCs</strong>
+  <strong>The Trap:</strong> Societies hire architects or vacate flats before fixing missing Deemed Conveyance, land title mismatches, or leasehold/NA conditions—causing banks to reject loans midway.
+</div>
+<div class="card-blunder stack-card">
+  <strong class="card-title">Operational Blunder 2: Over-Optimistic Flat Sale Price Assumptions</strong>
+  <strong>The Trap:</strong> Promising members unrealistic extra carpet area based on peak market rates. If free-sale flats sell slower or cheaper than assumed, construction cash flow dries up.
+</div>
+<div class="card-blunder stack-card">
+  <strong class="card-title">Operational Blunder 3: Committee Members Acting Like Contractors (No Professional PMC)</strong>
+  <strong>The Trap:</strong> Selecting cheap, unverified contractors without bank guarantees, or committee members informally changing plans without General Body transparency—triggering internal disputes and stops.
+</div>
+
+<div class="sub-heading-green">C. Our 4-Point Shield: How We Guarantee Our Project Never Gets Stuck</div>
+<div class="card-success stack-card">
+  <strong class="card-title">1. Title &amp; Conveyance Audit First — Zero Demolition Before Sanctions</strong>
+  <strong>Our Rule:</strong> Complete Deemed Conveyance, property card updates, civic IOD/CC approvals, MahaRERA registration, and full bank loan sanction <strong>before any member vacates their flat</strong>.
+</div>
+<div class="card-success stack-card">
+  <strong class="card-title">2. Conservative Feasibility Stress-Testing</strong>
+  <strong>Our Rule:</strong> Our Feasibility Report will calculate viability using a <strong>15–20% lower sale price</strong> and higher construction buffer so the project remains 100% funded even in a slow property market.
+</div>
+<div class="card-success stack-card">
+  <strong class="card-title">3. Dedicated Escrow Account &amp; Ring-Fenced Transit Rent</strong>
+  <strong>Our Rule:</strong> All loan and sale funds stay in a bank-monitored Escrow Account. 24–36 months of member transit rent is locked into the loan sanction first—never dependent on future flat sales.
+</div>
+<div class="card-success stack-card">
+  <strong class="card-title">4. Reputed PMC, Performance Bank Guarantees &amp; Full Transparency</strong>
+  <strong>Our Rule:</strong> Hire a vetted PMC and Grade-A contractor bound by a <strong>Performance Bank Guarantee</strong>, milestone-linked payments, and regular financial updates shared with all members.
+</div>
+
+      <div class="takeaway-box"><strong>Key Takeaway for Members:</strong> Under Maharashtra's September 2026 Redevelopment GR, only <strong>51% total member consent</strong> is needed to initiate self-redevelopment, and the society never surrenders its land ownership to a third party.</div>
+    </div>
+
+    <div id="sec-mr" class="lang-section theme-en">
+      <div class="badge">मराठी &bull; सोसायटी सभासदांसाठी मार्गदर्शक</div>
+	  <h1>स्वयंपुनर्विकास (Self-Redevelopment) विरुद्ध खाजगी बिल्डर</h1>
+<p><em>महाराष्ट्रातील कामगिरीचा आढावा, संस्थात्मक संरक्षण आणि प्रत्यक्ष उदाहरणे</em></p>
+
+<h2>१. महाराष्ट्रातील बिल्डर प्रकल्पांची सद्यस्थिती पहा</h2>
+<p>मुंबई, पुणे आणि उर्वरित महाराष्ट्रात हजारो बिल्डर-प्रणित पुनर्विकास प्रकल्प सध्या रखडलेले आहेत&mdash;एकट्या मुंबई उच्च न्यायालयात <strong>६,००० हून अधिक पुनर्विकास वाद</strong> प्रलंबित आहेत आणि महारेराने (MahaRERA) हजारो प्रकल्पांची नोंदणी रद्द किंवा स्थगित केली आहे.</p>
+
+<p><strong>बिल्डरांचे प्रकल्प इतक्या वेळा का रखडतात?</strong></p>
+<ul>
+  <li><strong>निधीचा गैरवापर (Diversion of funds):</strong> बिल्डर आपल्या भूखंडावरून उभारलेला पैसा इतरत्र जमीन खरेदी करण्यासाठी किंवा दुसरा रखडलेला प्रकल्प वाचवण्यासाठी वापरतो. जेव्हा तो दुसरा प्रकल्प अपयशी ठरतो, तेव्हा आपल्या इमारतीचे काम थांबते.</li>
+  <li><strong>नियंत्रण गमावणे:</strong> एकदा आपण विकास करारनामा (Development Agreement) आणि कुलमुखत्यारपत्र (Power of Attorney) सही करून दिले की, आपल्या जमिनीचे हक्क बिल्डरच्या हातात जातात. जर त्यांनी भाडे देणे किंवा काम करणे थांबवले, तर त्यांचा करार रद्द करण्यासाठी आपल्याला वर्षानुवर्षे आणि कोट्यवधी रुपये कोर्टात खर्च करावे लागतात.</li>
+  <li><strong>एकतर्फी जोखीम:</strong> जर रिअल इस्टेट बाजार मंदावला, तर बिल्डर आधी स्वतःचा नफा सुरक्षित करतो&mdash;आणि आपल्या पुनर्वसन इमारतीचे (Rehab Building) काम सर्वात आधी थांबवतो.</li>
+</ul>
+
+<h2>२. स्वयंपुनर्विकास आपल्याला या जाळ्यात अडकण्यापासून कसे वाचवतो?</h2>
+<p>स्वयंपुनर्विकासामध्ये आपण आपल्या जमिनीची मालकी किंवा विकासाचे हक्क कोणत्याही त्रयस्थ व्यक्तीकडे सोपवत नाही. बिल्डरच्या पोकळ आश्वासनांवर विश्वास ठेवण्याऐवजी, आपण भक्कम संस्थात्मक संरक्षण उभे करतो:</p>
+
+<ul>
+  <li><strong>सुरक्षित निधी (Ring-fenced money):</strong> बँक कर्जाचा आणि खुल्या विक्रीतील (Free-sale) सदनिकांचा प्रत्येक रुपया एका स्वतंत्र 'एस्क्रो खात्यात' (Escrow Account) जमा राहतो, ज्यावर बँक आणि आपले प्रकल्प व्यवस्थापन सल्लागार (PMC) लक्ष ठेवतात. एकही रुपया दुसऱ्या प्रकल्पासाठी वळवता येत नाही.</li>
+  <li><strong>मंद गतीने काम करणाऱ्या कंत्राटदाराला बदलण्याचा अधिकार:</strong> जर कंत्राटदाराने मुदत चुकवली, तर त्याला काढण्यासाठी आपल्याला उच्च न्यायालयात ५ वर्षे लढा देण्याची गरज नसते&mdash;आपले PMC थेट त्याचे कामाचे आदेश (Work Order) रद्द करून दुसऱ्या कंत्राटदाराची नियुक्ती करू शकतात, कारण प्रकल्पाचे मालक आपण असतो.</li>
+  <li><strong>सरकारी पाठबळ आणि अतिरिक्त आर्थिक कवच:</strong> महाराष्ट्राच्या स्वयंपुनर्विकास धोरणांतर्गत आपल्याला <strong>१०% अतिरिक्त प्रोत्साहनपर एफएसआय (Incentive FSI)</strong>, नोडल सहकारी बँकांकडून <strong>४% व्याज अनुदान</strong> आणि <strong>टीडीआर (TDR) दरांमध्ये ५०% सवलत</strong> मिळते. हा सर्व अतिरिक्त नफा बिल्डरच्या खिशात जाण्याऐवजी आपला प्रकल्प आर्थिकदृष्ट्या सुरक्षित करण्यासाठी आणि आपल्याला मोठी घरे देण्यासाठी वापरला जातो.</li>
+</ul>
+
+<div class="card-blue">
+  <strong class="card-title">थोडक्यात सारांश:</strong>
+  आपली जमीन बिल्डरच्या हातात दिल्याने जोखीम कमी होत नाही&mdash;उलट आपण आपले भविष्य अशा व्यक्तीच्या हातात सोपवतो ज्याचा मुख्य उद्देश स्वतःचा नफा कमवणे हाच असतो. स्वयंपुनर्विकासामध्ये १००% मालकी, १००% पारदर्शकता आणि १००% फायदा आपल्याच सोसायटीचा राहतो.
+</div>
+
+<h2>३. जेव्हा सोसायट्यांनी नियंत्रण बिल्डरांकडे दिले तेव्हा काय घडले?</h2>
+<ul>
+  <li><strong>वसई–विरारमध्ये ९५ पुनर्विकास प्रकल्प थांबवले (२०२६):</strong> २०२६ मध्ये, वसई–विरार शहर महानगरपालिकेने (VVMC) २०२० ते २०२५ दरम्यान बिल्डरांनी अतिरिक्त UDCPR FSI मिळवताना आणि वापरताना केलेल्या अनियमिततेमुळे ८८ ते ९५ बिल्डर-प्रणित पुनर्विकास प्रकल्पांना स्थगिती दिली आणि त्यांचे भोगवटा प्रमाणपत्र (OC) गोठवले. बिल्डरांवर विश्वास ठेवणाऱ्या शेकडो कुटुंबांना घरांसाठी आणि OC साठी अडकून पडावे लागले&mdash;ज्यामुळे घरखरेदीदारांना वाचवण्यासाठी राज्य सरकारला विशेष हस्तक्षेप करावा लागला.</li>
+  <li><strong>विरारमधील मोठ्या प्रकल्पांवर काम थांबवण्याचे (Stop-Work) आदेश:</strong> विरार ग्लोबल सिटी पट्ट्यातील मोठ्या आणि नामांकित विकासकांनाही पर्यावरणीय मंजुरी नसल्यामुळे सर्वोच्च न्यायालयाचे 'जैसे थे' (Status-quo) आदेश आणि VVMC च्या काम थांबवण्याच्या नोटिसांना सामोरे जावे लागले, ज्यामुळे बांधकाम अर्ध्यावरच ठप्प झाले.</li>
+  <li><strong>मुंबईत हजारो प्रकल्प रखडले:</strong> संपूर्ण मुंबईत हजारो बिल्डर-प्रणित प्रकल्प रखडले आहेत, कारण विकासकांनी प्रकल्पाचा निधी इतरत्र वळवला किंवा सभासदांचे पर्यायी भाडे (Transit Rent) देणे बंद केले&mdash;ज्यामुळे केवळ बिल्डरचा करार रद्द करण्यासाठी सभासदांना RERA आणि मुंबई उच्च न्यायालयात ५ ते १० वर्षे लढा द्यावा लागत आहे.</li>
+</ul>
+
+<div class="card-blue">
+  <strong class="card-title">यातील धडा:</strong>
+  आपला भूखंड बिल्डरला दिल्याने विलंब किंवा कायदेशीर अडचणी टळत नाहीत. जेव्हा बिल्डर नियमांकडे दुर्लक्ष करतो किंवा त्याच्याकडे निधीची कमतरता भासते, तेव्हा त्याची किंमत आपल्याला मोजावी लागते, आणि जमिनीचे कायदेशीर हक्क मात्र बिल्डरकडे अडकून राहतात.
+</div>
+
+<hr>
+
+      <h1>स्वयंपुनर्विकास (Self-Redevelopment) विरुद्ध खाजगी बिल्डर आणि कृती आराखडा</h1>
+      <h2>1. तुलना: स्वयंपुनर्विकास विरुद्ध खाजगी बिल्डर</h2>
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>महत्त्वाचा मुद्दा</th><th>स्वयंपुनर्विकास (सोसायटीचे नियंत्रण)</th><th>खाजगी बिल्डरमार्फत पुनर्विकास</th></tr></thead>
+          <tbody>
+            <tr><td>अतिरिक्त चटई क्षेत्र (Carpet Area)</td><td><strong>सर्वाधिक (35% ते 50%+):</strong> अतिरिक्त FSI आणि TDR चा संपूर्ण नफा सभासदांना मिळतो.</td><td><strong>मर्यादित (15% ते 25%):</strong> अतिरिक्त FSI चा मोठा हिस्सा बिल्डर स्वतःच्या नफ्यासाठी ठेवतो.</td></tr>
+            <tr><td>कॉर्पस फंड आणि भाडे</td><td><strong>प्रकल्प कर्ज/विक्रीतून सुरक्षित:</strong> जास्त कॉर्पस फंड आणि एस्क्रो खात्यातून वेळेवर भाडे मिळते.</td><td><strong>ठराविक रक्कम:</strong> बिल्डरकडून मधल्या काळात भाडे थांबवले जाण्याचा मोठा धोका असतो.</td></tr>
+            <tr><td>नियंत्रण आणि दर्जा</td><td><strong>100% सोसायटीची मालकी:</strong> सोसायटी स्वतः आर्किटेक्ट, PMC आणि कंत्राटदार नेमते.</td><td><strong>बिल्डरची मक्तेदारी:</strong> आराखडा, बांधकाम दर्जा आणि वेळेवर बिल्डरचे नियंत्रण असते.</td></tr>
+            <tr><td>विलंब आणि कोर्ट कचेरीचा धोका</td><td><strong>कमी (2–3 वर्षे):</strong> कंत्राटदार ठरलेल्या टप्प्यानुसार काम करतो; विलंब झाल्यास बदलणे सोपे.</td><td><strong>जास्त (कोर्टात 10–19 वर्षे):</strong> बिल्डरचा करार रद्द करण्यात अनेक वर्षे कोर्टात जातात.</td></tr>
+            <tr><td>सरकारी आणि बँक मदत</td><td><strong>विशेष सवलती:</strong> सहकारी बँकांकडून (PDCC/MDCC) 95% पर्यंत कर्ज, व्याज अनुदान आणि एक खिडकी मंजुरी.</td><td><strong>सोसायटीला सवलत नाही:</strong> बिल्डर सोसायटीची जमीन गहाण ठेवून महागडे कर्ज उभारतो.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h2>2. सुरुवात करण्यासाठी टप्प्याटप्प्याने चेकलिस्ट (महाराष्ट्र 2026 GR नुसार)</h2>
+      <ul class="checklist">
+
+        <li><input type="checkbox" id="mr4"><label for="mr4"><strong>टप्पा 1: आर्किटेक्ट आणि PMC ची नेमणूक:</strong> किमान 3 कोटेशन मागवून प्रकल्प व्यवस्थापन सल्लागार (PMC) नेमा आणि व्यवहार्यता अहवाल (Feasibility Report / DPR) तयार करून घ्या.</label></li>
+        <li><input type="checkbox" id="mr5"><label for="mr5"><strong>टप्पा 2: प्रकल्प अहवाल (DPR) आणि कर्ज मंजुरी:</strong> सभासदांच्या सूचना घेतल्यानंतर, निबंधकांच्या (Registrar) प्राधिकृत अधिकाऱ्याच्या उपस्थितीत SGM घेऊन नवीन घराचे क्षेत्रफळ, बजेट आणि बँक कर्ज मंजूर करा.</label></li>
+        <li><input type="checkbox" id="mr6"><label for="mr6"><strong>टप्पा 3: निविदा (Tender) आणि कंत्राटदार निवड:</strong> बांधकाम कंत्राटदारासाठी जाहीर निविदा काढा (किमान 3 निविदा), 51% बहुमताने कंत्राटदार निवडा आणि 20% बँक गॅरंटी घ्या.</label></li>
+      </ul>
+	  <h2>3. सभासद प्रश्नोत्तरे (Q&amp;A): स्वयंपुनर्विकासाची वस्तुस्थिती आणि सुरक्षा कवच</h2>
+<details class="qa-item" open>
+  <summary>१. बांधकामासाठी सभासदांना स्वतःच्या खिशातून पैसे द्यावे लागतील का?</summary>
+  <p><strong>नाही.</strong> बांधकाम खर्च, महापालिका शुल्क, सल्लागार फी आणि सभासदांचे घरभाडे हे नोडल सहकारी बँकेच्या प्रकल्प कर्जातून (ज्यावर शासनाचे <strong>४% व्याज अनुदान</strong> मिळते) आणि आपल्या शिल्लक FSI व <strong>१०% अतिरिक्त प्रोत्साहनपर FSI</strong> मधून तयार होणाऱ्या विक्रीयोग्य (Free-sale) फ्लॅट्सच्या विक्रीतून उभारले जाते.</p>
+</details>
+<details class="qa-item">
+  <summary>२. नवीन फ्लॅट्सची विक्री संथ गतीने झाल्यास बँक कर्जाचे काय होईल? माझ्या फ्लॅटला धोका आहे का?</summary>
+  <p>प्रकल्प कर्ज हे केवळ <strong>विक्रीयोग्य (Free-sale) हिस्सा आणि प्रकल्पाच्या उत्पन्नावर</strong> सुरक्षित केले जाते; सभासदांची वैयक्तिक बचत किंवा घरांवर कोणतीही वैयक्तिक जबाबदारी नसते. महारेरा आणि बँकेच्या नियमांनुसार सर्व निधी स्वतंत्र <strong>एस्क्रो खात्यात (Escrow Account)</strong> राहतो. काम सुरू करण्यापूर्वी व्यवहार्यता अहवालात कमी विक्री दराचा विचार करून सुरक्षितता तपासली जाईल.</p>
+</details>
+<details class="qa-item">
+  <summary>३. इमारतीचे बांधकाम सुरू असताना आमचे मासिक घरभाडे कोण देईल आणि त्याची हमी काय?</summary>
+  <p><strong>सोसायटीच्या प्रकल्प निधीतून तुमचे मासिक घरभाडे दिले जाईल.</strong> खाजगी बिल्डरप्रमाणे निधी संपला म्हणून भाडे थांबण्याचा धोका यात नसतो. २४ ते ३६ महिन्यांचे भाडे आणि स्थलांतर भत्ता पहिल्या दिवसापासूनच मंजूर प्रकल्प कर्जात समाविष्ट असतो आणि एस्क्रो खात्यातून थेट सभासदांना दिला जातो.</p>
+</details>
+<details class="qa-item">
+  <summary>४. संपूर्ण प्रक्रियेला किती कालावधी लागेल?</summary>
+  <ul>
+    <li><strong>बांधकामपूर्व टप्पा (व्यवहार्यता अहवाल, टायटल/कन्व्हेयन्स तपासणी, नकाशे व मंजुरी):</strong> सुमारे ६ ते १२ महिने (एक खिडकी योजनेच्या मदतीने).</li>
+    <li><strong>पाडकामापासून भोगवटा प्रमाणपत्रापर्यंत (OC):</strong> सुमारे २४ ते ३० महिने (शासनाच्या ३ वर्षांच्या मर्यादेत).</li>
+    <li><em>टीप:</em> सर्व शासकीय मंजुरी, महारेरा नोंदणी, कंत्राटदार नेमणूक आणि बँक कर्ज मंजुरी १००% पूर्ण झाल्याशिवाय सभासद इमारत रिकामी करणार <strong>नाहीत</strong>.</li>
+  </ul>
+</details>
+<details class="qa-item">
+  <summary>५. आपल्या व्यवस्थापन समितीचे सदस्य बिल्डर नाहीत; मग ते बांधकाम कसे सांभाळतील?</summary>
+  <p><strong>ते स्वतः बांधकाम करणार नाहीत.</strong> व्यवस्थापन समिती सर्वसाधारण सभेच्या वतीने केवळ देखरेख मंडळ (Oversight Board) म्हणून काम करेल. दैनंदिन कामकाज अनुभवी व्यावसायिकांमार्फत केले जाईल:</p>
+  <ul>
+    <li><strong>PMC आणि आर्किटेक्ट:</strong> आराखडे, निविदा प्रक्रिया, कंत्राटदारावर देखरेख आणि गुणवत्ता तपासणी.</li>
+    <li><strong>सिव्हिल कंत्राटदार:</strong> पारदर्शक निविदा प्रक्रियेद्वारे निवड, ज्यात बँक गॅरंटी आणि विलंबासाठी दंडाची तरतूद असेल.</li>
+    <li><strong>कायदेशीर सल्लागार आणि CA:</strong> टायटल/कन्व्हेयन्स, महारेरा नियम, GST आणि कर पूर्तता.</li>
+  </ul>
+</details>
+<details class="qa-item">
+  <summary>६. आम्हाला किती अतिरिक्त चटई क्षेत्र (Extra Carpet Area) मिळू शकते?</summary>
+  <p>खाजगी बिल्डरचा <strong>३०% ते ४०% नफा</strong> यात नसल्यामुळे तो संपूर्ण फायदा सोसायटीलाच मिळतो. भूखंडाचे क्षेत्रफळ, रस्त्याची रुंदी आणि FSI/TDR गणितानुसार (Feasibility Report मध्ये स्पष्ट होईल), सभासदांना साधारणपणे <strong>३०% ते ५०% पेक्षा जास्त अतिरिक्त चटई क्षेत्र</strong> (बिल्डरच्या १५-२५% तुलनेत), उत्तम दर्जाचे बांधकाम आणि कॉर्पस फंड मिळू शकतो.</p>
+</details>
+<details class="qa-item">
+  <summary>७. सभासदांची किती टक्के संमती आवश्यक असते?</summary>
+  <ul>
+    <li><strong>पुनर्विकास ठराव:</strong> महाराष्ट्र सहकारी कायद्याच्या (कलम ७९अ शासन निर्णय) नियमांनुसार, विशेष सर्वसाधारण सभेत (SGM) २/३ गणपूर्ती आणि उपस्थित सभासदांच्या <strong>५१% बहुमताने</strong> प्राथमिक ठराव मंजूर होतो.</li>
+    <li><strong>प्रकल्प कर्ज मंजुरी:</strong> बँकेकडून बांधकाम कर्ज घेण्यासाठी सोसायटीचे विकास हक्क गहाण ठेवावे लागत असल्याने, कोणतीही बँक कर्ज मंजूर व वितरित करण्यापूर्वी <strong>सर्व १००% सभासदांची लेखी संमती अनिवार्य असते</strong>.</li>
+  </ul>
+</details>
+<details class="qa-item">
+  <summary>८. आपण आत्ताच संपूर्ण प्रकल्पासाठी बांधील होत आहोत का?</summary>
+  <p><strong>नाही.</strong> आजचा प्रस्ताव केवळ जमिनीच्या टायटलची तपासणी करणे आणि स्वतंत्र PMC नेमून <strong>व्यवहार्यता अहवाल (Feasibility Report)</strong> तयार करण्यापुरता मर्यादित आहे. या अहवालातून अचूक क्षेत्रफळ, खर्च आणि कालावधी स्पष्ट झाल्यानंतरच सर्वसाधारण सभा पुढील निर्णय घेईल.</p>
+</details>
+<h2>4. महाराष्ट्रातील प्रत्यक्ष यशोगाथा आणि टाळावयाच्या गंभीर चुका</h2>
+<div class="sub-heading-green">महाराष्ट्रातील प्रत्यक्ष यशोगाथा (काय यशस्वी ठरते)</div>
+<div class="grid-2">
+  <div class="card-success">
+    <strong class="card-title">यश १: चित्रा CHS (चेंबूर, मुंबई)</strong>
+    १२ सभासदांच्या सोसायटीने ₹२० कोटींच्या बँक कर्जाद्वारे २ मजली इमारतीचा १९ मजली टॉवर (५६ फ्लॅट्स) उभारला. OC मिळाल्यानंतर ६ महिन्यांत कर्ज फेडले; सभासदांना ४५० ऐवजी १,१५० चौ. फूट जागा आणि ~₹३२ लाख कॉर्पस मिळाला. <em>बोध: पालघरमध्ये दर कमी (~₹६,०००/चौ. फूट) असले तरी १००% मोफत बांधकाम आणि २०%–२५% अतिरिक्त जागा सहज शक्य आहे.</em>
+  </div>
+  <div class="card-success">
+    <strong class="card-title">यश २: जयकुंज CHS (बोरिवली) आणि जिन प्रेम CHS (चारकोप)</strong>
+    १००% सभासद संमतीने ~२ वर्षांत प्रकल्प पूर्ण. अनुभवी PMC ची नेमणूक आणि कंत्राटदारावर टप्प्याटप्प्याने नियंत्रण ठेवल्यामुळे जयकुंजच्या सभासदांना <strong>४४% अतिरिक्त चटई क्षेत्र</strong> मिळाले.
+  </div>
+  <div class="card-success">
+    <strong class="card-title">यश ३: पूर्वरंग CHS (मुलुंड पूर्व, मुंबई)</strong>
+    ५६ कुटुंबांनी बाहेरील बिल्डरशिवाय २३ मजली टॉवर (११८ फ्लॅट्स) उभारला. सभासदांची एकजूट, पारदर्शक निविदा आणि टप्प्याटप्प्याने फ्लॅट विक्रीच्या जोरावर ३९० चौ. फुटांच्या घराचे १,०१५ चौ. फुटांच्या 3BHK मध्ये रूपांतर केले.
+  </div>
+  <div class="card-success">
+    <strong class="card-title">यश ४: टिळक साफल्य CHS (टिळक नगर)</strong>
+    बिल्डरने ८ वर्षे प्रकल्प रखडवल्यानंतर २४ कुटुंबांनी सर्वोच्च न्यायालयापर्यंत लढा देऊन हक्क परत मिळवले आणि स्वयंपुनर्विकास सुरू केला — हा प्रकल्प आज राज्य प्रशिक्षणासाठी आदर्श मानला जातो.
+  </div>
+</div>
+
+<div class="sub-heading-red">महाराष्ट्रातील वास्तविक चुका आणि धोके (काय टाळावे)</div>
+<div class="grid-2">
+  <div class="card-blunder">
+    <strong class="card-title">चूक १: न्यू संगीता CHS (विद्याविहार)</strong>
+    जुन्या बिल्डरला काढून महारेराची पूर्वपरवानगी किंवा २/३ खरेदीदार संमतीशिवाय स्वयंपुनर्विकास सुरू केला. महारेराने सोसायटीला "सह-प्रवर्तक" ठरवून <strong>₹१५ लाखांचा दंड</strong> ठोठावला. <em>आपली सुरक्षितता: आपल्याकडे जुना बिल्डर किंवा बाहेरील खरेदीदार नाहीत.</em>
+  </div>
+  <div class="card-blunder">
+    <strong class="card-title">चूक ३: खेरनगर नंदादीप CHS (वांद्रे)</strong>
+    करार आणि प्रक्रियेतील त्रुटींमुळे अधिकारक्षेत्राचा वाद मुंबई उच्च न्यायालयात गेला आणि काम वर्षानुवर्षे रखडले. <em>आपली सुरक्षितता: कलम ७९अ नुसार व्हिडिओ रेकॉर्ड सभेचे नियम काटेकोर पाळणे.</em>
+  </div>
+  <div class="card-blunder">
+    <strong class="card-title">चूक २: डी. एन. नगर शिवनेरी CHS (अंधेरी)</strong>
+    स्वयंपुनर्विकासातून इमारत यशस्वीपणे पूर्ण केली (२०२४ मध्ये OC), परंतु रद्द केलेल्या जुन्या बिल्डरच्या खरेदीदारांनी दावा ठोकल्यामुळे वर्षानुवर्षे महारेरा व न्यायालयात लढा द्यावा लागला.
+  </div>
+  <div class="card-blunder">
+    <strong class="card-title">चूक ४: कलेक्टर/लीज जमिनीवरील ३,०००+ सोसायट्या</strong>
+    मुंबई, ठाणे आणि पुण्यात स्पष्ट कन्व्हेयन्स नसलेल्या किंवा कलेक्टर लीज जमिनीवरील सोसायट्या रूपांतरण शुल्कामुळे दशके अडकल्या. <em>आपली सुरक्षितता: आपले कन्व्हेयन्स डीड आधीच पूर्ण झाले आहे!</em>
+  </div>
+</div>
+
+<h2>5. प्रत्यक्ष उदाहरणे आणि जोखीम नियंत्रण: मुंबई व वसई-विरार अनुभव</h2>
+<div class="sub-heading-blue">अ. मुंबई आणि वसई-विरारमधील स्थानिक यशोगाथा व अनुभव</div>
+<div class="card-blue">
+  <strong class="card-title">१. चारकोप जिन प्रेम सोसायटी (कांदिवली पश्चिम, मुंबई) — यशस्वी आदर्श प्रकल्प</strong>
+  २८ सभासदांच्या या मध्यमवर्गीय सोसायटीने कोणत्याही <strong>बिल्डरशिवाय</strong> ५ मजली इमारतीचा १४ मजली टॉवरमध्ये अवघ्या <strong>२४ महिन्यांत</strong> पुनर्विकास पूर्ण करून पूर्ण भोगवटा प्रमाणपत्र (OC) मिळवले. प्रत्येक सभासदाला <strong>४१८ चौ. फुटांच्या 1BHK ऐवजी ७०५ चौ. फुटांचा 3BHK</strong> (~६९% जास्त जागा) मिळाला आणि एकही हप्ता थकला नाही.
+</div>
+<div class="card-blue">
+  <strong class="card-title">२. मुंबई उपनगरातील इतर यशस्वी सोसायट्या (चारकोप, बोरिवली व गोरेगाव)</strong>
+  चारकोपच्या यशानंतर <strong>चारकोप शालिमार CHS, चारकोप क्षितिज CHS आणि रिद्धी सिद्धी CHS (गोरेगाव पूर्व)</strong> यांसारख्या अनेक सोसायट्यांनी महारेरा नोंदणी व सहकारी बँक कर्जाद्वारे PMC च्या देखरेखीखाली स्वयंपुनर्विकास सुरू केला आहे.
+</div>
+<div class="card-blue">
+  <strong class="card-title">३. वसई-विरार पट्टा — बिल्डर प्रकल्पांतील अडथळे आणि स्थानिक पुढाकार</strong>
+  २०२६ मध्ये FSI मंजुरीतील अनियमिततेमुळे वसई-विरार महापालिकेने (VVMC) बिल्डरच्या सुमारे <strong>८८ ते ९५ पुनर्विकास प्रकल्पांचे OC रोखले</strong>, तर विरारमधील काही मोठ्या प्रकल्पांना काम थांबवण्याच्या नोटिसा मिळाल्या. याउलट, वसईतील <strong>राज मिलन बिल्डिंग</strong> सारख्या सोसायट्यांनी कायदेशीर सुरक्षितता आणि पारदर्शकतेसाठी स्वयंपुनर्विकासाचा मार्ग निवडला आहे.
+</div>
+
+<div class="sub-heading-red">ब. कोणत्याही प्रकल्पात होऊ शकणाऱ्या ३ व्यवस्थापन चुका</div>
+<div class="card-blunder stack-card">
+  <strong class="card-title">चूक १: स्पष्ट कन्व्हेयन्स (Conveyance) किंवा जमिनीच्या NOC शिवाय घाई करणे</strong>
+  <strong>धोका:</strong> डीम्ड कन्व्हेयन्स, प्रॉपर्टी कार्ड किंवा भाडेपट्टा (Lease) अटींची पूर्तता करण्यापूर्वीच आर्किटेक्ट नेमणे किंवा घरे रिकामी करणे — ज्यामुळे ऐनवेळी बँक कर्ज नाकारले जाते.
+</div>
+<div class="card-blunder stack-card">
+  <strong class="card-title">चूक २: नवीन फ्लॅट्सच्या विक्री दराचे अवास्तव अंदाज बांधणे</strong>
+  <strong>धोका:</strong> बाजारातील कमाल दराचा अंदाज धरून सभासदांना अवास्तव जागेचे आश्वासन देणे. जर फ्लॅट विक्री मंद झाली किंवा दर कमी मिळाले, तर बांधकामाचा निधी अपुरा पडतो.
+</div>
+<div class="card-blunder stack-card">
+  <strong class="card-title">चूक ३: व्यावसायिक PMC शिवाय समिती सदस्यांनीच कंत्राटदारासारखे काम करणे</strong>
+  <strong>धोका:</strong> बँक गॅरंटी नसलेल्या स्वस्त कंत्राटदाराची निवड करणे किंवा सर्वसाधारण सभेला विश्वासात न घेता आराखड्यात बदल करणे — ज्यामुळे अंतर्गत वाद होऊन काम रखडते.
+</div>
+
+<div class="sub-heading-green">क. आपला प्रकल्प कधीही न रखडण्यासाठी ४ ठोस सुरक्षा नियम</div>
+<div class="card-success stack-card">
+  <strong class="card-title">१. आधी टायटल आणि कन्व्हेयन्स पूर्तता — सर्व मंजुरीनंतरच घर रिकामे करणे</strong>
+  <strong>आपला नियम:</strong> डीम्ड कन्व्हेयन्स, महापालिका IOD/CC मंजुरी, महारेरा नोंदणी आणि पूर्ण बँक कर्ज मंजुरी हातात आल्याशिवाय <strong>एकही सभासद घर रिकामे करणार नाही</strong>.
+</div>
+<div class="card-success stack-card">
+  <strong class="card-title">२. व्यवहार्यता अहवालात (Feasibility Report) सुरक्षित आर्थिक तरतूद</strong>
+  <strong>आपला नियम:</strong> चालू बाजारभावापेक्षा <strong>१५–२०% कमी विक्री दर</strong> आणि वाढीव बांधकाम खर्च गृहीत धरूनच प्रकल्पाची व्यवहार्यता तपासली जाईल, जेणेकरून मंदीतही प्रकल्प सुरक्षित राहील.
+</div>
+<div class="card-success stack-card">
+  <strong class="card-title">३. स्वतंत्र एस्क्रो खाते (Escrow) आणि २४–३६ महिन्यांच्या भाड्याची आगाऊ तरतूद</strong>
+  <strong>आपला नियम:</strong> कर्ज आणि विक्रीचा सर्व पैसा बँकेच्या देखरेखीखालील एस्क्रो खात्यात राहील. सभासदांचे २४–३६ महिन्यांचे भाडे पहिल्याच दिवशी कर्जात राखीव ठेवले जाईल.
+</div>
+<div class="card-success stack-card">
+  <strong class="card-title">४. नामांकित PMC, बँक गॅरंटी आणि संपूर्ण पारदर्शकता</strong>
+  <strong>आपला नियम:</strong> अनुभवी PMC आणि <strong>परफॉर्मन्स बँक गॅरंटी</strong> देणाऱ्या दर्जेदार कंत्राटदाराची नेमणूक केली जाईल आणि प्रत्येक टप्प्याचा हिशोब सर्व सभासदांना नियमित दिला जाईल.
+</div>
+
+      <div class="takeaway-box"><strong>सभासदांसाठी महत्त्वाचा संदेश:</strong> महाराष्ट्र शासनाच्या सप्टेंबर 2026 च्या पुनर्विकास आदेशानुसार (GR), स्वयंपुनर्विकास सुरू करण्यासाठी एकूण सभासदांची केवळ <strong>51% संमती</strong> पुरेशी आहे, आणि सोसायटी आपल्या जमिनीची मालकी कोणत्याही त्रयस्थ बिल्डरकडे सोपवत नाही.</div>
+    </div>
+    <div id="sec-hi" class="lang-section theme-en">
+      <div class="badge">हिंदी &bull; सोसायटी सदस्यों के लिए मार्गदर्शिका</div>
+	  <h1>स्व-पुनर्विकास (Self-Redevelopment) बनाम निजी बिल्डर</h1>
+<p><em>महाराष्ट्र भर का ट्रैक रिकॉर्ड, संस्थागत सुरक्षा उपाय और वास्तविक उदाहरण</em></p>
+
+<h2>१. पूरे महाराष्ट्र का ट्रैक रिकॉर्ड देखें</h2>
+<p>मुंबई, पुणे और शेष महाराष्ट्र में हजारों बिल्डर-आधारित पुनर्विकास परियोजनाएं वर्तमान में अटकी हुई हैं&mdash;अकेले बॉम्बे हाई कोर्ट में <strong>६,००० से अधिक पुनर्विकास विवाद</strong> लंबित हैं और महारेरा (MahaRERA) द्वारा हजारों परियोजनाओं को रद्द या निलंबित घोषित किया गया है।</p>
+
+<p><strong>बिल्डरों की परियोजनाएं इतनी बार क्यों अटकती हैं?</strong></p>
+<ul>
+  <li><strong>फंड का दुरुपयोग (Diversion of funds):</strong> बिल्डर हमारे प्लॉट से जुटाए गए पैसे का उपयोग कहीं और जमीन खरीदने या किसी अन्य अटकी हुई परियोजना को बचाने के लिए करता है। जब वह दूसरी परियोजना विफल होती है, तो हमारी इमारत का काम रुक जाता है।</li>
+  <li><strong>नियंत्रण खोना:</strong> एक बार जब हम विकास समझौते (Development Agreement) और पावर ऑफ अटॉर्नी (Power of Attorney) पर हस्ताक्षर कर देते हैं, तो बिल्डर हमारी जमीन के अधिकारों को नियंत्रित करने लगता है। यदि वे किराया देना या काम करना बंद कर देते हैं, तो केवल उनका अनुबंध रद्द करने के लिए हमें अदालत में वर्षों और करोड़ों रुपये खर्च करने पड़ते हैं।</li>
+  <li><strong>एकतरफा जोखिम:</strong> यदि बाजार धीमा पड़ता है, तो बिल्डर सबसे पहले अपने मुनाफे को सुरक्षित करता है&mdash;और हमारी पुनर्वास इमारत (Rehab Building) का काम सबसे पहले रोक देता है।</li>
+</ul>
+
+<h2>२. स्व-पुनर्विकास हमें इस जाल में फंसने से कैसे बचाता है?</h2>
+<p>स्व-पुनर्विकास में हम अपनी जमीन का मालिकाना हक या विकास अधिकार किसी तीसरे पक्ष को कभी नहीं सौंपते हैं। बिल्डर के खोखले वादों पर भरोसा करने के बजाय, हम मजबूत संस्थागत सुरक्षा उपाय लागू करते हैं:</p>
+
+<ul>
+  <li><strong>सुरक्षित धनराशि (Ring-fenced money):</strong> हमारे बैंक ऋण और मुक्त-बिक्री (Free-sale) फ्लैटों से आने वाला हर रुपया एक समर्पित 'एस्क्रो खाते' (Escrow Account) में सुरक्षित रहता है, जिसकी निगरानी हमारे बैंक और परियोजना प्रबंधन सलाहकार (PMC) द्वारा की जाती है। एक भी रुपया किसी अन्य साइट पर नहीं भेजा जा सकता।</li>
+  <li><strong>धीमे काम करने वाले ठेकेदार को बदलने का अधिकार:</strong> यदि कोई ठेकेदार समय-सीमा से चूकता है, तो उसे हटाने के लिए हमें हाई कोर्ट में ५ साल की लड़ाई लड़ने की आवश्यकता नहीं है&mdash;हमारा PMC सीधे ठेकेदार का कार्य आदेश (Work Order) रद्द करके दूसरे ठेकेदार को नियुक्त कर सकता है, क्योंकि परियोजना के मालिक हम स्वयं हैं।</li>
+  <li><strong>सरकारी सहायता और अतिरिक्त सुरक्षा कवच:</strong> महाराष्ट्र की स्व-पुनर्विकास नीति के तहत, हमें <strong>१०% अतिरिक्त प्रोत्साहन एफएसआई (Incentive FSI)</strong>, नोडल सहकारी बैंकों से <strong>४% ब्याज सब्सिडी</strong>, और <strong>टीडीआर (TDR) दरों पर ५०% की छूट</strong> मिलती है। यह अतिरिक्त लाभ बिल्डर की जेब में जाने के बजाय सीधे हमारी परियोजना को आर्थिक रूप से सुरक्षित बनाने और हमें बड़े घर दिलाने में काम आता है।</li>
+</ul>
+
+<div class="card-blue">
+  <strong class="card-title">निष्कर्ष:</strong>
+  अपनी जमीन बिल्डर को सौंपने से जोखिम कम नहीं होता&mdash;यह केवल हमारा भविष्य किसी ऐसे व्यक्ति के हाथ में सौंप देता है जिसका मुख्य उद्देश्य अपना मुनाफा कमाना है। स्व-पुनर्विकास के साथ, हम १००% मालिकाना हक, १००% पारदर्शिता और १००% लाभ अपने पास रखते हैं।
+</div>
+
+<h2>३. जब सोसायटियों ने नियंत्रण बिल्डरों को सौंपा तो क्या हुआ?</h2>
+<ul>
+  <li><strong>वसई–विरार में ९५ पुनर्विकास परियोजनाएं रोकी गईं (२०२६):</strong> २०२६ में, वसई–विरार शहर महानगरपालिका (VVMC) ने २०२० और २०२५ के बीच बिल्डरों द्वारा अतिरिक्त UDCPR FSI प्राप्त करने और उपयोग करने में अनियमितताएं सामने आने के बाद ८८ से ९५ बिल्डर-आधारित पुनर्विकास परियोजनाओं पर रोक लगा दी और उनके ऑक्यूपेंसी सर्टिफिकेट (OC) फ्रीज कर दिए। अनुमोदन प्रक्रिया के लिए बिल्डरों पर भरोसा करने वाले सैकड़ों परिवार घरों और OC के इंतजार में फंस गए&mdash;जिसके कारण घर खरीदारों को बचाने के लिए राज्य सरकार को विशेष हस्तक्षेप करना पड़ा।</li>
+  <li><strong>विरार की प्रमुख परियोजनाओं पर काम रोकने (Stop-Work) के आदेश:</strong> विरार ग्लोबल सिटी क्षेत्र के बड़े और जाने-माने डेवलपर्स को भी पर्यावरणीय मंजूरी न होने के कारण सुप्रीम कोर्ट के यथास्थिति (Status-quo) आदेशों और VVMC के काम रोकने के नोटिस का सामना करना पड़ा, जिससे निर्माण कार्य बीच में ही रुक गया।</li>
+  <li><strong>मुंबई भर में हजारों परियोजनाएं अटकीं:</strong> पूरे मुंबई में हजारों बिल्डर-आधारित परियोजनाएं इसलिए रुक गईं क्योंकि डेवलपर्स ने परियोजना का पैसा अन्य साइटों पर लगा दिया या पारगमन किराया (Transit Rent) देना बंद कर दिया&mdash;जिसके चलते सदस्यों को केवल बिल्डर का समझौता रद्द कराने के लिए RERA और बॉम्बे हाई कोर्ट में ५ से १० साल तक कानूनी लड़ाई लड़नी पड़ रही है।</li>
+</ul>
+
+<div class="card-blue">
+  <strong class="card-title">सबक:</strong>
+  अपना प्लॉट बिल्डर को देने से हम देरी या कानूनी परेशानियों से नहीं बच सकते। जब कोई बिल्डर नियमों की अनदेखी करता है या उसके पास पैसे की कमी हो जाती है, तो कीमत हमें चुकानी पड़ती है, जबकि हमारी जमीन के कानूनी अधिकार बिल्डर के पास फंसे रहते हैं।
+</div>
+
+<hr>
+
+      <h1>स्व-पुनर्विकास (Self-Redevelopment) बनाम निजी बिल्डर और कार्यसूची</h1>
+      <h2>1. तुलना: स्व-पुनर्विकास बनाम निजी बिल्डर</h2>
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>मुख्य बिंदु</th><th>स्व-पुनर्विकास (सोसायटी का नियंत्रण)</th><th>निजी बिल्डर द्वारा पुनर्विकास</th></tr></thead>
+          <tbody>
+            <tr><td>अतिरिक्त कारपेट एरिया</td><td><strong>अधिकतम (35% से 50%+):</strong> अतिरिक्त FSI और TDR का पूरा लाभ सदस्यों को मिलता है।</td><td><strong>सीमित (15% से 25%):</strong> अतिरिक्त FSI का बड़ा हिस्सा बिल्डर मुनाफे के रूप में रख लेता है।</td></tr>
+            <tr><td>कॉर्पस फंड और किराया</td><td><strong>प्रोजेक्ट लोन/बिक्री से सुरक्षित:</strong> अधिक कॉर्पस फंड और एस्क्रो खाते से समय पर किराया।</td><td><strong>सीमित एकमुश्त राशि:</strong> बिल्डर द्वारा बीच में किराया रोकने का भारी जोखिम रहता है।</td></tr>
+            <tr><td>नियंत्रण और गुणवत्ता</td><td><strong>100% सोसायटी का मालिकाना हक:</strong> सोसायटी खुद आर्किटेक्ट, PMC और ठेकेदार चुनती है।</td><td><strong>बिल्डर का एकाधिकार:</strong> डिज़ाइन, निर्माण सामग्री और समय-सीमा पर बिल्डर का नियंत्रण।</td></tr>
+            <tr><td>देरी और कोर्ट केस का जोखिम</td><td><strong>कम (2–3 वर्ष):</strong> ठेकेदार तय समय पर काम करता है; देरी होने पर बदलना आसान है।</td><td><strong>अधिक (कोर्ट में 10–19 वर्ष):</strong> बिल्डर को हटाने में वर्षों की कानूनी लड़ाई लड़नी पड़ती है।</td></tr>
+            <tr><td>सरकारी और बैंक सहायता</td><td><strong>विशेष रियायतें:</strong> सहकारी बैंक (MDCC/PDCC) से 95% तक लोन, ब्याज सब्सिडी और सिंगल-विंडो मंजूरी।</td><td><strong>सोसायटी को कोई रियायत नहीं:</strong> बिल्डर सोसायटी की ज़मीन गिरवी रखकर महंगा कर्ज लेता है।</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h2>2. शुरुआत करने के लिए चरण-दर-चरण चेकलिस्ट (महाराष्ट्र 2026 GR के अनुसार)</h2>
+      <ul class="checklist">
+
+        <li><input type="checkbox" id="hi4"><label for="hi4"><strong>चरण 1: आर्किटेक्ट और PMC की नियुक्ति:</strong> कम से कम 3 कोटेशन मंगवाकर प्रोजेक्ट मैनेजमेंट कंसल्टेंट (PMC) नियुक्त करें जो व्यवहार्यता रिपोर्ट (Feasibility Report / DPR) तैयार करेगा।</label></li>
+        <li><input type="checkbox" id="hi5"><label for="hi5"><strong>चरण 2: प्रोजेक्ट रिपोर्ट (DPR) और लोन की मंजूरी:</strong> सदस्यों के सुझाव लेने के बाद, रजिस्ट्रार के अधिकृत अधिकारी की उपस्थिति में SGM बुलाकर नए फ्लैट का क्षेत्रफल, बजट और बैंक लोन पास करें।</label></li>
+        <li><input type="checkbox" id="hi6"><label for="hi6"><strong>चरण 3: टेंडरिंग और ठेकेदार का चयन:</strong> निर्माण ठेकेदार के लिए सार्वजनिक टेंडर निकालें (कम से कम 3 निविदाएं), 51% बहुमत से ठेकेदार चुनें और 20% बैंक गारंटी लें।</label></li>
+      </ul>
+	  <h2>3. सदस्य प्रश्नोत्तरी (Q&amp;A): स्व-पुनर्विकास (Self-Redevelopment) के तथ्य और सुरक्षा कवच</h2>
+<details class="qa-item" open>
+  <summary>१. क्या निर्माण कार्य के लिए सदस्यों को अपनी जेब से पैसे देने होंगे?</summary>
+  <p><strong>नहीं।</strong> निर्माण लागत, नगर निगम शुल्क, कंसल्टेंट फीस और सदस्यों का मासिक किराया नोडल सहकारी बैंक के प्रोजेक्ट लोन (जिस पर सरकार की <strong>४% ब्याज सब्सिडी</strong> मिलती है) और हमारे बचे हुए FSI व <strong>१०% अतिरिक्त प्रोत्साहन FSI</strong> से बनने वाले बिक्री योग्य (Free-sale) फ्लैट्स की बिक्री से जुटाया जाता है।</p>
+</details>
+<details class="qa-item">
+  <summary>२. यदि नए फ्लैट्स की बिक्री धीमी रही तो बैंक लोन का क्या होगा? क्या मेरे फ्लैट को कोई खतरा है?</summary>
+  <p>प्रोजेक्ट लोन केवल <strong>बिक्री योग्य (Free-sale) हिस्से और प्रोजेक्ट की आय</strong> पर सुरक्षित होता है; सदस्यों की निजी बचत या घरों पर कोई व्यक्तिगत देनदारी नहीं होती। महारेरा और बैंक के नियमों के तहत सभी पैसे एक अलग <strong>एस्क्रो खाते (Escrow Account)</strong> में सुरक्षित रहते हैं। काम शुरू करने से पहले फिजिबिलिटी रिपोर्ट में कम बिक्री दर के आधार पर पूरी सुरक्षा जांची जाएगी।</p>
+</details>
+<details class="qa-item">
+  <summary>३. इमारत के निर्माण के दौरान हमारा मासिक किराया कौन देगा और इसकी क्या गारंटी है?</summary>
+  <p><strong>सोसायटी के प्रोजेक्ट बजट से ही आपका मासिक किराया दिया जाएगा।</strong> निजी बिल्डर की तरह पैसे की कमी होने पर किराया रुकने का खतरा इसमें नहीं रहता। २४ से ३६ महीनों का किराया और शिफ्टिंग भत्ता पहले दिन से ही स्वीकृत प्रोजेक्ट लोन में शामिल होता है और एस्क्रो खाते से सीधे सदस्यों को मिलता है।</p>
+</details>
+<details class="qa-item">
+  <summary>४. इस पूरी प्रक्रिया में कितना समय लगेगा?</summary>
+  <ul>
+    <li><strong>निर्माण-पूर्व चरण (फिजिबिलिटी रिपोर्ट, टाइटल/कन्वेयंस जांच, नक्शे और मंजूरियां):</strong> लगभग ६ से १२ महीने (सिंगल-विंडो क्लियरेंस व्यवस्था की मदद से)।</li>
+    <li><strong>इमारत खाली करने से ऑक्यूपेंसी सर्टिफिकेट (OC) तक:</strong> लगभग २४ से ३० महीने (सरकारी नीति की ३ साल की समय-सीमा के भीतर)।</li>
+    <li><em>नोट:</em> जब तक सभी सरकारी मंजूरियां, महारेरा पंजीकरण, ठेकेदार की नियुक्ति और बैंक लोन १००% स्वीकृत नहीं हो जाते, तब तक सदस्य इमारत खाली <strong>नहीं</strong> करेंगे।</li>
+  </ul>
+</details>
+<details class="qa-item">
+  <summary>५. हमारी प्रबंध समिति (Managing Committee) के सदस्य बिल्डर नहीं हैं; वे निर्माण कैसे संभालेंगे?</summary>
+  <p><strong>वे खुद निर्माण नहीं करेंगे।</strong> प्रबंध समिति आम सभा की ओर से केवल एक निगरानी बोर्ड के रूप में काम करेगी। रोजमर्रा का कामकाज अनुभवी पेशेवरों द्वारा किया जाएगा:</p>
+  <ul>
+    <li><strong>PMC और आर्किटेक्ट:</strong> डिज़ाइन, टेंडर प्रक्रिया, ठेकेदार की निगरानी और गुणवत्ता जांच।</li>
+    <li><strong>सिविल ठेकेदार:</strong> पारदर्शी टेंडर के माध्यम से चयन, जिसमें बैंक गारंटी और देरी पर जुर्माने की शर्त होगी।</li>
+    <li><strong>कानूनी सलाहकार और CA:</strong> टाइटल/कन्वेयंस, महारेरा अनुपालन, GST और टैक्स फाइलिंग।</li>
+  </ul>
+</details>
+<details class="qa-item">
+  <summary>६. हमें कितना अतिरिक्त कारपेट एरिया (Extra Carpet Area) मिल सकता है?</summary>
+  <p>चूंकि इसमें कोई निजी बिल्डर <strong>३०% से ४०% मुनाफा</strong> नहीं ले जाता, इसलिए वह पूरा लाभ सोसायटी के पास रहता है। प्लॉट के आकार, सड़क की चौड़ाई और FSI/TDR गणना (जो फिजिबिलिटी रिपोर्ट में स्पष्ट होगी) के आधार पर, सदस्यों को आमतौर पर <strong>३०% से ५०% से अधिक अतिरिक्त कारपेट एरिया</strong> (बिल्डर के १५-२५% की तुलना में), बेहतर निर्माण गुणवत्ता और कॉर्पस फंड मिल सकता है।</p>
+</details>
+<details class="qa-item">
+  <summary>७. सदस्यों की कितनी प्रतिशत सहमति आवश्यक है?</summary>
+  <ul>
+    <li><strong>पुनर्विकास प्रस्ताव:</strong> महाराष्ट्र सहकारी पुनर्विकास नियमों (धारा ७९ए जीआर) के तहत, विशेष आम सभा (SGM) में दो-तिहाई कोरम और उपस्थित सदस्यों के <strong>५१% बहुमत</strong> से प्रारंभिक प्रस्ताव पारित होता है।</li>
+    <li><strong>प्रोजेक्ट लोन स्वीकृति:</strong> चूंकि स्व-पुनर्विकास में बैंक से लोन लेने के लिए सोसायटी के विकास अधिकार गिरवी रखने होते हैं, इसलिए कोई भी बैंक लोन मंजूर और जारी करने से पहले <strong>सभी १००% सदस्यों की लिखित सहमति अनिवार्य</strong> है।</li>
+  </ul>
+</details>
+<details class="qa-item">
+  <summary>८. क्या हम अभी पूरे प्रोजेक्ट के लिए बंध रहे हैं?</summary>
+  <p><strong>नहीं।</strong> आज का प्रस्ताव केवल टाइटल की जांच करने और एक स्वतंत्र PMC नियुक्त करके <strong>फिजिबिलिटी रिपोर्ट (Feasibility Report)</strong> तैयार करवाने के लिए है। रिपोर्ट में सटीक कारपेट एरिया, लागत और समय-सीमा सामने आने के बाद ही आम सभा अगला निर्णय लेगी।</p>
+</details>
+<h2>4. महाराष्ट्र की वास्तविक सफलता की कहानियां और गलतियां जिनसे बचना है</h2>
+<div class="sub-heading-green">महाराष्ट्र की वास्तविक सफलता की कहानियां (क्या काम करता है)</div>
+<div class="grid-2">
+  <div class="card-success">
+    <strong class="card-title">सफलता १: चित्रा CHS (चेंबूर, मुंबई)</strong>
+    १२ सदस्यों की सोसायटी ने ₹२० करोड़ के बैंक लोन से २ मंजिला इमारत को १९ मंजिला टावर (५६ फ्लैट) में बदला। OC के ६ महीने के भीतर लोन चुकाया; सदस्यों को ४५० के बदले १,१५० वर्ग फुट जगह और ~₹३२ लाख कॉर्पस मिला। <em>सबक: पालघर में कम दर (~₹६,०००/वर्ग फुट) पर भी १००% मुफ्त पुनर्निर्माण और २०%–२५% अतिरिक्त एरिया संभव है।</em>
+  </div>
+  <div class="card-success">
+    <strong class="card-title">सफलता २: जयकुंज CHS (बोरीवली) व जिन प्रेम CHS (चारकोप)</strong>
+    १००% सदस्य सहमति से ~२ साल में समय पर पूरा। अनुभवी PMC की नियुक्ति और ठेकेदार पर सख्त नियंत्रण रखकर जयकुंज के सदस्यों ने <strong>४४% अतिरिक्त कारपेट एरिया</strong> हासिल किया।
+  </div>
+  <div class="card-success">
+    <strong class="card-title">सफलता ३: पूर्वरंग CHS (मुलुंड पूर्व, मुंबई)</strong>
+    ५६ परिवारों ने बाहरी बिल्डर के बिना २३ मंजिला टावर (११८ फ्लैट) बनाया। सदस्यों की एकता, पारदर्शी टेंडर चयन और चरणबद्ध फ्लैट बिक्री से ३९० वर्ग फुट के घरों को १,०१५ वर्ग फुट के 3BHK में बदला।
+  </div>
+  <div class="card-success">
+    <strong class="card-title">सफलता ४: तिलक साफल्य CHS (तिलक नगर)</strong>
+    एक बिल्डर द्वारा ८ साल तक प्रोजेक्ट अटकाने के बाद २४ परिवारों ने सुप्रीम कोर्ट तक लड़ाई लड़ी, अपने अधिकार वापस लिए और स्व-पुनर्विकास शुरू किया — जो आज राज्य प्रशिक्षण केस स्टडी है।
+  </div>
+</div>
+
+<div class="sub-heading-red">महाराष्ट्र की वास्तविक गलतियां और नुकसान (जिनसे बचना है)</div>
+<div class="grid-2">
+  <div class="card-blunder">
+    <strong class="card-title">गलती १: न्यू संगीता CHS (विद्याविहार)</strong>
+    पुराने बिल्डर को हटाकर महारेरा की पूर्व अनुमति या २/३ खरीदार सहमति के बिना स्व-पुनर्विकास शुरू किया। महारेरा ने सोसायटी को "सह-प्रवर्तक" मानकर <strong>₹१५ लाख जुर्माना</strong> लगाया। <em>हमारी सुरक्षा: हमारे पास कोई पुराना बिल्डर या बाहरी खरीदार नहीं है।</em>
+  </div>
+  <div class="card-blunder">
+    <strong class="card-title">गलती ३: खेरनगर नंदादीप CHS (बांद्रा)</strong>
+    अनुबंध और प्रक्रिया में चूक के कारण अधिकार क्षेत्र का विवाद बॉम्बे हाई कोर्ट पहुंच गया, जिससे काम सालों तक रुक गया। <em>हमारी सुरक्षा: धारा ७९ए के वीडियो-रिकॉर्डेड SGM नियमों का सख्ती से पालन करना।</em>
+  </div>
+  <div class="card-blunder">
+    <strong class="card-title">गलती २: डी. एन. नगर शिवनेरी CHS (अंधेरी)</strong>
+    स्व-पुनर्विकास से इमारत सफलतापूर्वक बनाई (२०२४ में OC), लेकिन पहले रद्द किए गए बिल्डर के तीसरे पक्ष के खरीदारों द्वारा केस करने के कारण सालों तक महारेरा व ट्रिब्यूनल में लड़ना पड़ा।
+  </div>
+  <div class="card-blunder">
+    <strong class="card-title">गलती ४: कलेक्टर/लीज जमीन पर ३,०००+ सोसाइटियां</strong>
+    मुंबई, ठाणे और पुणे में स्पष्ट कन्वेयंस के बिना या कलेक्टर लीज जमीन पर बनी सोसाइटियां रूपांतरण प्रीमियम में दशकों तक फंसी रहीं। <em>हमारी सुरक्षा: हमारी कन्वेयंस डीड पहले ही हो चुकी है!</em>
+  </div>
+</div>
+
+<h2>5. स्थानीय प्रमाण और जोखिम नियंत्रण: मुंबई व वसई-विरार के उदाहरण</h2>
+<div class="sub-heading-blue">अ. मुंबई और वसई-विरार में स्व-पुनर्विकास की सफलता और अनुभव</div>
+<div class="card-blue">
+  <strong class="card-title">१. चारकोप जिन प्रेम सोसायटी (कांदिवली पश्चिम, मुंबई) — सफल मिसाल</strong>
+  २८ सदस्यों की इस मध्यमवर्गीय सोसायटी ने बिना किसी <strong>बिल्डर के</strong> अपनी ५ मंजिला इमारत को १४ मंजिला टावर में मात्र <strong>२४ महीनों</strong> में पूरा कर ऑक्यूपेंसी सर्टिफिकेट (OC) प्राप्त किया। हर सदस्य को <strong>४१८ वर्ग फुट के 1BHK के बदले ७०५ वर्ग फुट का 3BHK</strong> (~६९% अतिरिक्त कारपेट एरिया) मिला और कोई भुगतान नहीं रुका।
+</div>
+<div class="card-blue">
+  <strong class="card-title">२. मुंबई उपनगरों की अन्य सोसाइटियां (चारकोप, बोरीवली और गोरेगांव)</strong>
+  चारकोप की सफलता के बाद <strong>चारकोप शालिमार CHS, चारकोप क्षितिज CHS और रिद्धि सिद्धि CHS (गोरेगांव पूर्व)</strong> जैसी कई सोसाइटियों ने महारेरा पंजीकरण और सहकारी बैंक लोन के माध्यम से PMC की निगरानी में स्व-पुनर्विकास शुरू किया है।
+</div>
+<div class="card-blue">
+  <strong class="card-title">३. वसई-विरार क्षेत्र — बिल्डर प्रोजेक्ट्स में रुकावट और स्थानीय पहल</strong>
+  २०२६ में FSI मंजूरियों में अनियमितताओं के कारण वसई-विरार नगर निगम (VVMC) ने बिल्डरों की लगभग <strong>८८ से ९५ पुनर्विकास परियोजनाओं के OC रोक दिए</strong>, वहीं विरार के कुछ बड़े प्रोजेक्ट्स पर काम रोकने के नोटिस जारी हुए। इसके विपरीत, वसई की <strong>राज मिलन बिल्डिंग</strong> जैसी सोसाइटियों ने साफ-सुथरी मंजूरी और सुरक्षा के लिए स्व-पुनर्विकास की पहल की है।
+</div>
+
+<div class="sub-heading-red">ब. वे ३ प्रबंधन गलतियां जिनसे कोई भी प्रोजेक्ट अटक सकता है</div>
+<div class="card-blunder stack-card">
+  <strong class="card-title">गलती १: स्पष्ट कन्वेयंस (Conveyance) या जमीन की NOC के बिना जल्दबाजी करना</strong>
+  <strong>खतरा:</strong> डीम्ड कन्वेयंस, प्रॉपर्टी कार्ड या लीज शर्तों को पूरा किए बिना आर्किटेक्ट नियुक्त करना या फ्लैट खाली करना — जिससे बीच रास्ते में बैंक लोन अस्वीकार हो जाता है।
+</div>
+<div class="card-blunder stack-card">
+  <strong class="card-title">गलती २: नए फ्लैट्स की बिक्री दर का अति-उत्साही अनुमान लगाना</strong>
+  <strong>खतरा:</strong> बाजार के सबसे ऊंचे दाम मानकर सदस्यों को अवास्तविक अतिरिक्त एरिया का वादा करना। यदि फ्लैट बिक्री धीमी रही या दाम कम मिले, तो निर्माण के लिए पैसे कम पड़ जाते हैं।
+</div>
+<div class="card-blunder stack-card">
+  <strong class="card-title">गलती ३: पेशेवर PMC के बिना समिति सदस्यों का खुद ठेकेदार जैसा काम करना</strong>
+  <strong>खतरा:</strong> बिना बैंक गारंटी वाले सस्ते ठेकेदार चुनना या आम सभा को विश्वास में लिए बिना नक्शों में बदलाव करना — जिससे आपसी विवाद होते हैं और काम रुक जाता है।
+</div>
+
+<div class="sub-heading-green">क. हमारा ४-सूत्रीय सुरक्षा कवच: प्रोजेक्ट कभी न अटकने की गारंटी</div>
+<div class="card-success stack-card">
+  <strong class="card-title">१. पहले टाइटल और कन्वेयंस की जांच — सभी मंजूरियों के बाद ही घर खाली करना</strong>
+  <strong>हमारा नियम:</strong> डीम्ड कन्वेयंस, नगर निगम IOD/CC मंजूरी, महारेरा पंजीकरण और बैंक लोन स्वीकृति हाथ में आने से पहले <strong>कोई भी सदस्य अपना फ्लैट खाली नहीं करेगा</strong>।
+</div>
+<div class="card-success stack-card">
+  <strong class="card-title">२. फिजिबिलिटी रिपोर्ट में सुरक्षित आर्थिक आकलन</strong>
+  <strong>हमारा नियम:</strong> मौजूदा बाजार भाव से <strong>१५–२०% कम बिक्री मूल्य</strong> और अतिरिक्त निर्माण बफर रखकर फिजिबिलिटी रिपोर्ट बनाई जाएगी, ताकि मंदी में भी प्रोजेक्ट १००% सुरक्षित रहे।
+</div>
+<div class="card-success stack-card">
+  <strong class="card-title">३. स्वतंत्र एस्क्रो खाता (Escrow) और २४–३६ महीनों के किराए की अग्रिम व्यवस्था</strong>
+  <strong>हमारा नियम:</strong> लोन और बिक्री का सारा पैसा बैंक की निगरानी वाले एस्क्रो खाते में रहेगा। सदस्यों का २४–३६ महीनों का किराया पहले दिन ही लोन बजट में सुरक्षित कर दिया जाएगा।
+</div>
+<div class="card-success stack-card">
+  <strong class="card-title">४. अनुभवी PMC, बैंक गॅरंटी और पूर्ण पारदर्शिता</strong>
+  <strong>हमारा नियम:</strong> प्रतिष्ठित PMC और <strong>परफॉर्मेंस बैंक गारंटी</strong> देने वाले सक्षम ठेकेदार की नियुक्ति की जाएगी और हर चरण का वित्तीय हिसाब सभी सदस्यों को नियमित दिया जाएगा।
+</div>
+
+
+      <div class="takeaway-box"><strong>सदस्यों के लिए मुख्य बात:</strong> महाराष्ट्र सरकार के सितंबर 2026 के पुनर्विकास आदेश (GR) के तहत, स्व-पुनर्विकास शुरू करने के लिए कुल सदस्यों की केवल <strong>51% सहमति</strong> पर्याप्त है, और सोसायटी अपनी ज़मीन का मालिकाना हक किसी बिल्डर को नहीं सौंपती।</div>
+    </div>
+  </div>
+</body>
+</html>
